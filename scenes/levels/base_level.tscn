@@ -12,11 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://d04bjlqglo2jg" path="res://scenes/lose_zone.tscn" id="10"]
 [ext_resource type="Texture2D" uid="uid://crgdukrlptrl6" path="res://assets/grid_material/Dark/texture_01.png" id="11"]
 [ext_resource type="PackedScene" uid="uid://yeak0bgrh556" path="res://scenes/fairy_king_smooth.tscn" id="12"]
-[ext_resource type="PackedScene" uid="uid://dj6xy5q6v4u6v" path="res://scenes/environment/trees/mesh_tree_pine_01.tscn" id="13"]
-[ext_resource type="PackedScene" uid="uid://dmylcs1ufpgg7" path="res://scenes/environment/trees/mesh_tree_pine_02.tscn" id="14"]
 [ext_resource type="PackedScene" uid="uid://c48d5ohxu4r03" path="res://scenes/environment/trees/mesh_tree_pine_03.tscn" id="15"]
 [ext_resource type="PackedScene" uid="uid://be3ksp7c58ngi" path="res://scenes/environment/gnome_house.tscn" id="16"]
-[ext_resource type="PackedScene" uid="uid://b5uv2n0srdprs" path="res://scenes/environment/mesh_terrain_medium_06.tscn" id="17"]
 [ext_resource type="PhysicsMaterial" uid="uid://c06umuts6skqy" path="res://materials/physics/no_friction_material.tres" id="17_0hr52"]
 [ext_resource type="PackedScene" uid="uid://8m0ucssmnhnv" path="res://scenes/launch_pad.tscn" id="18"]
 [ext_resource type="PackedScene" uid="uid://0ievouk7cuvt" path="res://assets/platforms/s_curve_platform.tscn" id="18_p5hfi"]
@@ -51,6 +48,8 @@
 [ext_resource type="Script" uid="uid://btmh7xdm0xe17" path="res://scripts/forest_generator.gd" id="49_r6xmv"]
 [ext_resource type="Terrain3DAssets" uid="uid://ckj6wqtdya6lt" path="res://materials/environment/terrain_3d_assets.tres" id="49_rwtcy"]
 [ext_resource type="PackedScene" uid="uid://ccs55hgh0kfil" path="res://scenes/environment/water/procedural_river.tscn" id="52_vky5f"]
+[ext_resource type="Script" uid="uid://cpa0486wtmt6m" path="res://scripts/texture_baker.gd" id="53_v3tq0"]
+[ext_resource type="Texture2D" uid="uid://14akw6authha" path="res://materials/environment/dirt/dirt_noise_texture.tres" id="54_r0jag"]
 [ext_resource type="Script" uid="uid://did8w7he5u0c4" path="res://scripts/mountain_painter.gd" id="55_i7e3u"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_t1wbj"]
@@ -89,13 +88,13 @@ albedo_texture = ExtResource("7")
 uv1_triplanar = true
 uv1_world_triplanar = true
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_vky5f"]
-friction = 0.5
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h5hf2"]
-friction = 0.5
-
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_v3tq0"]
+friction = 0.5
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_r0jag"]
+friction = 0.5
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bue8u"]
 friction = 0.5
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_i8vo4"]
@@ -113,7 +112,7 @@ uv1_world_triplanar = true
 material = SubResource("StandardMaterial3D_3rriw")
 size = Vector3(500, 1, 500)
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_r0jag"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_y1oxd"]
 friction = 0.2
 
 [sub_resource type="Curve3D" id="Curve3D_r6qow"]
@@ -163,13 +162,13 @@ transparency = 1
 cull_mode = 2
 albedo_color = Color(1, 1, 1, 0)
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bue8u"]
-friction = 0.2
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_y1oxd"]
-friction = 0.2
-
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_esioh"]
+friction = 0.2
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_i7e3u"]
+friction = 0.2
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1wyte"]
 friction = 0.2
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4vjsr"]
@@ -196,7 +195,7 @@ friction = 0.1
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jwg47"]
 friction = 0.1
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_i7e3u"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5cwye"]
 friction = 0.2
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_a08ei"]
@@ -204,12 +203,6 @@ friction = 0.5
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_58fux"]
 friction = 0.0
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1wyte"]
-friction = 0.1
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5cwye"]
-friction = 0.1
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_q5741"]
 friction = 0.1
@@ -257,10 +250,10 @@ friction = 0.1
 friction = 0.1
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_my6ok"]
-friction = 0.2
+friction = 0.1
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5j3sq"]
-friction = 0.2
+friction = 0.1
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mrhpb"]
 friction = 0.2
@@ -295,10 +288,16 @@ friction = 0.2
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kyajf"]
 friction = 0.2
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_q7nfl"]
+friction = 0.2
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_tjd0u"]
+friction = 0.2
+
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bibfe"]
 friction = 0.2
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_q7nfl"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2sbgn"]
 friction = 0.5
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_y7pi8"]
@@ -306,12 +305,6 @@ friction = 0.1
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_cps7r"]
 friction = 0.1
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_tjd0u"]
-friction = 0.2
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2sbgn"]
-friction = 0.2
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_36uv4"]
 friction = 0.2
@@ -332,6 +325,12 @@ friction = 0.2
 friction = 0.2
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_c7m5n"]
+friction = 0.2
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5nq1s"]
+friction = 0.2
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jsqfd"]
 friction = 0.2
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_xuxjo"]
@@ -392,6 +391,8 @@ script = ExtResource("1")
 transform = Transform3D(0.9539651, -0.12362555, 0.27325332, -0.010633663, 0.8965796, 0.44275516, -0.29972914, -0.42527863, 0.85399103, 0, 0, 0)
 light_color = Color(1, 0.83137256, 0.6039216, 1)
 shadow_enabled = true
+shadow_opacity = 0.5
+shadow_blur = 2.0
 
 [node name="CameraRig" parent="." unique_id=187381219 instance=ExtResource("2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.991803, 11.886198, 61.033264)
@@ -410,7 +411,7 @@ ball = NodePath("../PlayerLargeBall")
 transform = Transform3D(500, 0, 0, 0, 100, 0, 0, 0, 500, 0, -100, 0)
 
 [node name="fairy_king_smooth" parent="." unique_id=1816964908 instance=ExtResource("12")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 7.290447, 0.88835263, 8.779835)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1730585, 2.4070208, 1.2884684)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1650778298]
 environment = SubResource("Environment_4bcl2")
@@ -490,11 +491,6 @@ text = "Toggle Player Collisions"
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="Level1" unique_id=1407968290]
 use_collision = true
-
-[node name="NarrowBridge" type="CSGBox3D" parent="Level1/CSGCombiner3D" unique_id=216196074]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.056046, 8.379194, -5.919409)
-size = Vector3(1.0839844, 0.7696533, 10.278809)
-material = SubResource("StandardMaterial3D_43bxi")
 
 [node name="NarrowBridge11" type="CSGBox3D" parent="Level1/CSGCombiner3D" unique_id=1822346098]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.68097, 7.223791, -41.900974)
@@ -594,11 +590,6 @@ material = SubResource("StandardMaterial3D_43bxi")
 [node name="NarrowBridge5" type="CSGBox3D" parent="Level1/CSGCombiner3D" unique_id=1117160534]
 transform = Transform3D(0.24715517, -0.25524697, -0.9347536, -0.008442356, 0.9640777, -0.2654865, 0.9689388, 0.073507935, 0.23612179, -5.586422, 3.6002088, -58.089455)
 size = Vector3(3.4835815, 0.7696533, 17.919243)
-material = SubResource("StandardMaterial3D_43bxi")
-
-[node name="NarrowBridge2" type="CSGBox3D" parent="Level1/CSGCombiner3D" unique_id=862319619]
-transform = Transform3D(0.8287709, 0.25130087, -0.49998668, 0, 0.8934906, 0.4490819, 0.5595881, -0.372186, 0.740499, -10.056046, 8.379194, 5.5599318)
-size = Vector3(1.0839844, 0.7696533, 10.278809)
 material = SubResource("StandardMaterial3D_43bxi")
 
 [node name="NarrowBridge26" type="CSGBox3D" parent="Level1/CSGCombiner3D" unique_id=603757299]
@@ -741,22 +732,6 @@ transform = Transform3D(-0.34906116, 0, 0.9370996, 0, 0.99999976, 0, -0.93709975
 size = Vector3(3.7359924, 0.7696533, 4.3231506)
 material = SubResource("StandardMaterial3D_43bxi")
 
-[node name="NarrowBridge3" type="CSGBox3D" parent="Level1/CSGCombiner3D" unique_id=1589439204]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.106356, 1.4512253, -1.7740765)
-size = Vector3(1.0839844, 0.7696533, 1.1878052)
-material = SubResource("StandardMaterial3D_43bxi")
-
-[node name="NarrowBridge4" type="CSGBox3D" parent="Level1/CSGCombiner3D" unique_id=1298307671]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.106356, 1.5414705, -12.874093)
-size = Vector3(1.0839844, 0.7696533, 1.1878052)
-material = SubResource("StandardMaterial3D_43bxi")
-
-[node name="Ramp" type="CSGPolygon3D" parent="Level1/CSGCombiner3D" unique_id=423698541]
-transform = Transform3D(-0.023415538, -1.92521e-12, -0.9997258, -0.01920228, 0.9998155, 0.000449755, 0.9995415, 0.019207552, -0.023411216, -1.5981207, 0.12601149, 6.3220534)
-polygon = PackedVector2Array(0, 0, 0, 1, 5.982024, 0.008583069, 6.0041738, -0.0034742355)
-depth = 4.58
-material = SubResource("StandardMaterial3D_53c65")
-
 [node name="Ramp11" type="CSGPolygon3D" parent="Level1/CSGCombiner3D" unique_id=1470787229]
 transform = Transform3D(0.2756413, 0.005726321, -0.9612437, -0.019202277, 0.9998154, 0.00044975439, 0.9610689, 0.0183341, 0.27570024, -13.514005, 0.06929815, -50.623234)
 polygon = PackedVector2Array(0, 0, 0, 1, 5.982024, 0.008583069, 6.0041738, -0.0034742355)
@@ -787,28 +762,10 @@ polygon = PackedVector2Array(-31.077927, 0.3174677, -23.270485, 1.9080005, -10.2
 depth = 10.0
 material = SubResource("StandardMaterial3D_53c65")
 
-[node name="Ramp2" type="CSGPolygon3D" parent="Level1/CSGCombiner3D" unique_id=202147019]
-transform = Transform3D(-0.5733315, -0.05181677, -0.81768334, -0.09309544, 0.99565476, 0.0021804757, 0.8140173, 0.07737272, -0.5756641, 2.480379, 2.209728, -2.7015562)
-polygon = PackedVector2Array(0, 0, 0, 1, 5.982024, 0.008583069, 6.0041738, -0.0034742355)
-depth = 4.58
-material = SubResource("StandardMaterial3D_53c65")
-
-[node name="Ramp3" type="CSGPolygon3D" parent="Level1/CSGCombiner3D" unique_id=1604579156]
-transform = Transform3D(0.3173197, 0.03174557, -0.94778705, -0.09309544, 0.99565476, 0.002180479, 0.943738, 0.08754276, 0.3188963, -0.017324686, 4.9227514, -10.149738)
-polygon = PackedVector2Array(0, 0, 0, 1, 5.982024, 0.008583069, 6.0041738, -0.0034742355)
-depth = 4.58
-material = SubResource("StandardMaterial3D_53c65")
-
 [node name="Ramp7" type="CSGPolygon3D" parent="Level1/CSGCombiner3D" unique_id=1734114857]
 transform = Transform3D(0.36673057, 0.036325783, -0.92961764, -0.09309544, 0.99565476, 0.0021804795, 0.92565745, 0.085743524, 0.36851886, 7.8052654, 0.49454594, -60.364998)
 polygon = PackedVector2Array(0, 0, 0, 1, 5.982024, 0.008583069, 6.0041738, -0.0034742355)
 depth = 6.0
-material = SubResource("StandardMaterial3D_53c65")
-
-[node name="Ramp4" type="CSGPolygon3D" parent="Level1/CSGCombiner3D" unique_id=29282092]
-transform = Transform3D(0.801076, 0.073601104, 0.59402025, -0.09309544, 0.99565476, 0.0021804795, -0.59127855, -0.057047293, 0.804447, -7.050811, 6.843357, -10.882252)
-polygon = PackedVector2Array(0, 0, 0, 1, 5.982024, 0.008583069, 6.0041738, -0.0034742355)
-depth = 4.58
 material = SubResource("StandardMaterial3D_53c65")
 
 [node name="Ramp38" type="CSGPolygon3D" parent="Level1/CSGCombiner3D" unique_id=1012171583]
@@ -820,12 +777,6 @@ material = SubResource("StandardMaterial3D_53c65")
 [node name="Ramp10" type="CSGPolygon3D" parent="Level1/CSGCombiner3D" unique_id=987273970]
 transform = Transform3D(-0.93499154, -0.086670175, -0.34391707, -0.09309545, 0.9956549, 0.002180475, 0.3422335, 0.03405581, -0.9389975, 5.072651, 6.2804165, -63.54612)
 polygon = PackedVector2Array(0, 0, -4.3076973, 4.5381947, 5.982024, 0.008583069, 6.0041738, -0.0034742355)
-depth = 4.58
-material = SubResource("StandardMaterial3D_53c65")
-
-[node name="Ramp5" type="CSGPolygon3D" parent="Level1/CSGCombiner3D" unique_id=922392584]
-transform = Transform3D(0.03046155, 0.020187737, -0.9993321, -0.018299576, 0.9996397, 0.019636156, 0.9993689, 0.017689196, 0.030819952, 11.622529, 0.09523058, 7.029419)
-polygon = PackedVector2Array(0, 0, 0, 1, 5.982024, 0.008583069, 6.0041738, -0.0034742355)
 depth = 4.58
 material = SubResource("StandardMaterial3D_53c65")
 
@@ -1005,6 +956,7 @@ material = SubResource("StandardMaterial3D_53c65")
 
 [node name="TreeTrunk" type="CSGCylinder3D" parent="Level1/CSGCombiner3D" unique_id=1368578395]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 124.99281, -88.83297)
+visible = false
 radius = 26.346
 height = 259.00366
 sides = 12
@@ -1026,6 +978,7 @@ material = SubResource("StandardMaterial3D_j7gcg")
 
 [node name="TreeTrunk3" type="CSGCylinder3D" parent="Level1/CSGCombiner3D" unique_id=800565599]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.32875, 21.752438, -10.913406)
+visible = false
 radius = 5.0
 height = 45.92579
 sides = 12
@@ -1033,6 +986,7 @@ material = SubResource("StandardMaterial3D_j7gcg")
 
 [node name="TreeTrunk4" type="CSGCylinder3D" parent="Level1/CSGCombiner3D" unique_id=508297964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.180283, 51.98278, 59.303074)
+visible = false
 radius = 5.0
 height = 106.386475
 sides = 12
@@ -1040,6 +994,7 @@ material = SubResource("StandardMaterial3D_j7gcg")
 
 [node name="TreeTrunk13" type="CSGCylinder3D" parent="Level1/CSGCombiner3D" unique_id=1143958295]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.97139263, 51.5028, 64.99255)
+visible = false
 radius = 5.0
 height = 105.42651
 sides = 12
@@ -1047,6 +1002,7 @@ material = SubResource("StandardMaterial3D_j7gcg")
 
 [node name="TreeTrunk5" type="CSGCylinder3D" parent="Level1/CSGCombiner3D" unique_id=1946268329]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.28915, 54.14245, 76.95834)
+visible = false
 radius = 5.0
 height = 110.70581
 sides = 12
@@ -1093,6 +1049,7 @@ material = SubResource("StandardMaterial3D_j7gcg")
 
 [node name="TreeTrunk6" type="CSGCylinder3D" parent="Level1/CSGCombiner3D" unique_id=919579800]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83.59467, 53.969547, -6.274639)
+visible = false
 radius = 5.0
 height = 110.36001
 sides = 12
@@ -1100,6 +1057,7 @@ material = SubResource("StandardMaterial3D_j7gcg")
 
 [node name="TreeTrunk10" type="CSGCylinder3D" parent="Level1/CSGCombiner3D" unique_id=1151824038]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.87486, 57.597427, -143.02658)
+visible = false
 radius = 5.0
 height = 117.61577
 sides = 12
@@ -1107,6 +1065,7 @@ material = SubResource("StandardMaterial3D_j7gcg")
 
 [node name="TreeTrunk11" type="CSGCylinder3D" parent="Level1/CSGCombiner3D" unique_id=1447838303]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.124061, 57.597427, -157.4921)
+visible = false
 radius = 5.0
 height = 117.61577
 sides = 12
@@ -1114,6 +1073,7 @@ material = SubResource("StandardMaterial3D_j7gcg")
 
 [node name="TreeTrunk12" type="CSGCylinder3D" parent="Level1/CSGCombiner3D" unique_id=449268211]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89.86533, 57.597427, -136.62927)
+visible = false
 radius = 5.0
 height = 117.61577
 sides = 12
@@ -1387,17 +1347,17 @@ radius = 14.585346
 
 [node name="SAlternatingPlatform" parent="Level1/CSGCombiner3D" unique_id=1202439729 instance=ExtResource("33_cnqkx")]
 transform = Transform3D(-0.90308535, 0, -0.42946133, 0, 1, 0, 0.42946133, 0, -0.90308535, 109.78152, 10.587969, -28.553156)
-physics_material_override = SubResource("PhysicsMaterial_vky5f")
+physics_material_override = SubResource("PhysicsMaterial_v3tq0")
 length = 32.4
 width = 5.9
 
 [node name="SCurvePlatform" parent="Level1/CSGCombiner3D" unique_id=1329578364 instance=ExtResource("18_p5hfi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110.22609, 0.5000038, -2.59098)
-physics_material_override = SubResource("PhysicsMaterial_h5hf2")
+physics_material_override = SubResource("PhysicsMaterial_r0jag")
 
 [node name="90DegreePlatform" parent="Level1/CSGCombiner3D" unique_id=1944160545 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100.13089, 11.669777, -18.031172)
-physics_material_override = SubResource("PhysicsMaterial_v3tq0")
+physics_material_override = SubResource("PhysicsMaterial_bue8u")
 width = 3.0
 turn_radius = 12.2
 
@@ -1426,20 +1386,38 @@ transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -82.19827, 43.68217, -1
 
 [node name="90DegreePlatform" parent="Level1" unique_id=765213243 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(0.53606594, 0, -0.8441761, 0, 1, 0, 0.8441761, 0, 0.53606594, 102.43605, 8.361234, -108.65264)
-physics_material_override = SubResource("PhysicsMaterial_r0jag")
+physics_material_override = SubResource("PhysicsMaterial_y1oxd")
 length = 16.3
 width = 7.5
 turn_radius = 22.5
 friction = 0.2
 
-[node name="mesh_tree_pine_01" parent="Level1" unique_id=944735524 instance=ExtResource("13")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.916725, 0.17113936, 6.4873905)
-
-[node name="mesh_tree_pine_02" parent="Level1" unique_id=584212452 instance=ExtResource("14")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.628384, 0.17943467, 8.84345)
-
 [node name="mesh_tree_pine_03" parent="Level1" unique_id=258871665 instance=ExtResource("15")]
 transform = Transform3D(15, 0, 0, 0, 10, 0, 0, 0, 15, 68.13028, 0.056298614, -11.043636)
+
+[node name="mesh_tree_pine_04" parent="Level1" unique_id=1589394761 instance=ExtResource("15")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 57.98713, 0.056290984, 57.14849)
+
+[node name="mesh_tree_pine_09" parent="Level1" unique_id=2037428155 instance=ExtResource("15")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 89.54666, 0.056306243, -135.85216)
+
+[node name="mesh_tree_pine_10" parent="Level1" unique_id=1779790125 instance=ExtResource("15")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 13.0869465, 0.056306243, -158.14859)
+
+[node name="mesh_tree_pine_11" parent="Level1" unique_id=1929697524 instance=ExtResource("15")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, -74.165565, 0.056313872, -142.43417)
+
+[node name="mesh_tree_pine_05" parent="Level1" unique_id=1849794484 instance=ExtResource("15")]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, -0.98830557, 0.056290984, 64.07796)
+
+[node name="mesh_tree_pine_06" parent="Level1" unique_id=1256459725 instance=ExtResource("15")]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, -52.51953, 0.056290984, 75.69221)
+
+[node name="mesh_tree_pine_07" parent="Level1" unique_id=809726317 instance=ExtResource("15")]
+transform = Transform3D(15, 0, 0, 0, 10, 0, 0, 0, 15, -83.00206, 0.056290984, 46.96254)
+
+[node name="mesh_tree_pine_08" parent="Level1" unique_id=55548567 instance=ExtResource("15")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, -83.348404, 0.056298614, -6.2830963)
 
 [node name="Environment" type="Node3D" parent="Level1" unique_id=2012382694]
 
@@ -1487,66 +1465,6 @@ transform = Transform3D(0.31212866, 0, -2.9837189, 0, 3.0000002, 0, 2.9837189, 0
 
 [node name="GnomeHouse4" parent="Level1/Environment" unique_id=2006584064 instance=ExtResource("16")]
 transform = Transform3D(-1.164636, 0, -2.7647104, 0, 3.0000007, 0, 2.7647104, 0, -1.164636, -16.270119, 17.4056, -67.73094)
-
-[node name="mesh_terrain_medium_06" parent="Level1/Environment" unique_id=408281506 instance=ExtResource("17")]
-transform = Transform3D(0.9792228, -0.001061787, 0.2027845, 0, 0.9999863, 0.0052359635, -0.20278728, -0.0051271752, 0.97920936, 89.96198, 0.06570616, -26.792437)
-
-[node name="mesh_terrain_medium_09" parent="Level1/Environment" unique_id=1930618676 instance=ExtResource("17")]
-transform = Transform3D(0.99649274, -0.0004381342, 0.08367669, 0, 0.9999863, 0.0052359635, -0.083677836, -0.0052176006, 0.99647915, 93.62037, 0.06570616, -3.3858776)
-
-[node name="mesh_terrain_medium_10" parent="Level1/Environment" unique_id=308956697 instance=ExtResource("17")]
-transform = Transform3D(0.99619466, 0.0004563443, -0.08715455, 0, 0.9999863, 0.0052359644, 0.08715573, -0.0052160397, 0.9961812, 93.76466, 0.06570616, 18.344387)
-
-[node name="mesh_terrain_medium_11" parent="Level1/Environment" unique_id=132493872 instance=ExtResource("17")]
-transform = Transform3D(0.9826128, 0.0009721437, -0.18566412, 0, 0.9999863, 0.0052359654, 0.18566662, -0.0051449253, 0.98259956, 90.65067, 0.06570616, 41.95039)
-
-[node name="mesh_terrain_medium_12" parent="Level1/Environment" unique_id=1260273544 instance=ExtResource("17")]
-transform = Transform3D(0.8580649, 0.0026888836, -0.51353437, 0, 0.9999863, 0.0052359654, 0.5135413, -0.004492797, 0.8580533, 84.35657, 0.06570616, 60.449554)
-
-[node name="mesh_terrain_medium_13" parent="Level1/Environment" unique_id=676972944 instance=ExtResource("17")]
-transform = Transform3D(0.67172056, 0.0038788263, -0.74079466, 0, 0.9999863, 0.0052359654, 0.7408046, -0.0035171048, 0.67171156, 71.57969, 0.06570616, 76.41447)
-
-[node name="mesh_terrain_medium_14" parent="Level1/Environment" unique_id=842130917 instance=ExtResource("17")]
-transform = Transform3D(0.19936794, 0.0051308502, -0.9799115, 0, 0.9999863, 0.0052359654, 0.9799247, -0.0010438834, 0.19936526, 54.68715, 0.06570616, 85.047874)
-
-[node name="mesh_terrain_medium_15" parent="Level1/Environment" unique_id=1880944322 instance=ExtResource("17")]
-transform = Transform3D(-0.17708477, 0.0051532127, -0.98418236, 0, 0.9999863, 0.0052359654, 0.9841956, 0.0009272095, -0.17708239, 35.686764, 0.06570616, 85.57912)
-
-[node name="mesh_terrain_medium_16" parent="Level1/Environment" unique_id=1464241087 instance=ExtResource("17")]
-transform = Transform3D(0.14262894, 0.0051824325, -0.9897629, 0, 0.99998623, 0.0052359654, 0.9897761, -0.0007468001, 0.14262705, 16.44112, 0.06570616, 84.445465)
-
-[node name="mesh_terrain_medium_17" parent="Level1/Environment" unique_id=965678421 instance=ExtResource("17")]
-transform = Transform3D(0.42577922, 0.004737641, -0.9048149, 0, 0.99998623, 0.0052359654, 0.9048269, -0.0022293648, 0.42577356, -3.871768, 0.06570616, 89.85524)
-
-[node name="mesh_terrain_medium_18" parent="Level1/Environment" unique_id=1770814439 instance=ExtResource("17")]
-transform = Transform3D(0.81411535, 0.0030405396, -0.5806951, 0, 0.99998623, 0.0052359654, 0.58070284, -0.0042626793, 0.81410456, -17.328533, 0.06570616, 99.482925)
-
-[node name="mesh_terrain_medium_19" parent="Level1/Environment" unique_id=1424105954 instance=ExtResource("17")]
-transform = Transform3D(0.9743699, 0.0011778354, -0.22494802, 0, 0.99998623, 0.0052359654, 0.224951, -0.005101766, 0.97435695, -25.897575, 0.06570616, 115.66178)
-
-[node name="mesh_terrain_medium_07" parent="Level1/Environment" unique_id=389443783 instance=ExtResource("17")]
-transform = Transform3D(0.9707166, -0.0012578254, 0.24022475, 0, 0.9999863, 0.005235964, -0.24022807, -0.0050826366, 0.9707032, 84.84378, -0.06570742, -50.13232)
-
-[node name="mesh_terrain_medium_08" parent="Level1/Environment" unique_id=415053391 instance=ExtResource("17")]
-transform = Transform3D(0.99950665, 0.0002741071, -0.031409565, 0, 0.9999618, 0.008726535, 0.031410765, -0.008722228, 0.99946845, 82.520355, -0.06570742, -71.69971)
-
-[node name="mesh_terrain_medium_20" parent="Level1/Environment" unique_id=718940873 instance=ExtResource("17")]
-transform = Transform3D(0.9602938, -0.0024346253, 0.27898046, 0, 0.99996173, 0.008726535, -0.27899113, -0.008380035, 0.9602571, 80.68746, -0.06570742, -90.30848)
-
-[node name="mesh_terrain_medium_21" parent="Level1/Environment" unique_id=1393915767 instance=ExtResource("17")]
-transform = Transform3D(0.84151095, -0.0047144257, 0.5402198, 0, 0.99996185, 0.008726536, -0.5402404, -0.007343473, 0.8414788, 72.39176, -0.06570742, -109.72461)
-
-[node name="mesh_terrain_medium_22" parent="Level1/Environment" unique_id=540856542 instance=ExtResource("17")]
-transform = Transform3D(0.693402, -0.0062879142, 0.7205237, 0, 0.99996173, 0.008726535, -0.7205513, -0.0060509946, 0.6933754, 61.320045, -0.06570742, -124.24)
-
-[node name="mesh_terrain_medium_23" parent="Level1/Environment" unique_id=457836203 instance=ExtResource("17")]
-transform = Transform3D(0.44307137, -0.0078232195, 0.89645225, 0, 0.99996185, 0.008726535, -0.89648664, -0.0038664767, 0.44305438, 44.575397, -0.06570742, -136.87283)
-
-[node name="mesh_terrain_medium_24" parent="Level1/Environment" unique_id=1560742999 instance=ExtResource("17")]
-transform = Transform3D(0.13052629, -0.00865188, 0.99140704, 0, 0.99996203, 0.008726535, -0.9914452, -0.001139042, 0.13052127, 24.08614, -0.06570742, -143.08978)
-
-[node name="mesh_terrain_medium_25" parent="Level1/Environment" unique_id=1644328916 instance=ExtResource("17")]
-transform = Transform3D(-0.09931979, -0.008683388, 0.99501765, 0, 0.99996203, 0.008726535, -0.9950559, 0.0008667175, -0.09931597, 0.9139147, 0.08562925, -144.60011)
 
 [node name="JumpPad" parent="Level1/Environment" unique_id=1467356504 instance=ExtResource("18")]
 transform = Transform3D(5.999999, 0, 0.0036611701, 0, 2, 0, -0.0036611701, 0, 5.999999, 48.17961, 11.493267, -68.86276)
@@ -1690,7 +1608,7 @@ transform = Transform3D(-19.496868, 0, -4.457814, 0, 20, 0, 4.457814, 0, -19.496
 visible = false
 
 [node name="RedMushroom4" parent="Level1" unique_id=10326191 instance=ExtResource("21")]
-transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 3.7868648, 0.04504118, -16.789612)
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 23.873125, 0.04504118, -16.789612)
 
 [node name="StartingArea" type="CSGCombiner3D" parent="Level1" unique_id=1378081612]
 use_collision = true
@@ -1988,7 +1906,7 @@ visible = false
 
 [node name="HelixPlatform" parent="." unique_id=1247474426 instance=ExtResource("19_p5hfi")]
 transform = Transform3D(-0.036415093, 0, 0.9993368, 0, 1, 0, -0.9993368, 0, -0.036415093, 43.44888, 0.063537836, 65.75125)
-physics_material_override = SubResource("PhysicsMaterial_bue8u")
+physics_material_override = SubResource("PhysicsMaterial_esioh")
 length = 0.5
 width = 7.7
 thickness = 1.0
@@ -2000,7 +1918,7 @@ friction = 0.2
 
 [node name="HelixPlatform2" parent="." unique_id=1683921227 instance=ExtResource("19_p5hfi")]
 transform = Transform3D(-0.24180742, 0, 0.9703243, 0, 1, 0, -0.9703243, 0, -0.24180742, 46.74085, 26.395607, 13.898045)
-physics_material_override = SubResource("PhysicsMaterial_y1oxd")
+physics_material_override = SubResource("PhysicsMaterial_i7e3u")
 length = 0.5
 width = 5.0
 thickness = 1.0
@@ -2015,7 +1933,7 @@ friction = 0.2
 
 [node name="HelixPlatform3" parent="." unique_id=2059960785 instance=ExtResource("19_p5hfi")]
 transform = Transform3D(0.9725411, 0, 0.23273146, 0, 1, 0, -0.23273146, 0, 0.9725411, 78.81424, 32.274128, 6.977895)
-physics_material_override = SubResource("PhysicsMaterial_esioh")
+physics_material_override = SubResource("PhysicsMaterial_1wyte")
 length = 0.5
 width = 5.0
 thickness = 1.0
@@ -2257,7 +2175,7 @@ friction = 0.1
 
 [node name="90SharpPlatform" parent="StartingArea" unique_id=1109845769 instance=ExtResource("40_ktxvk")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 55.85876, 10.510624, -14.030962)
-physics_material_override = SubResource("PhysicsMaterial_i7e3u")
+physics_material_override = SubResource("PhysicsMaterial_5cwye")
 width = 5.5
 corner_distance = 33.0
 friction = 0.2
@@ -2307,7 +2225,7 @@ thickness = 0.1
 
 [node name="90DegreePlatform4" parent="." unique_id=1129274744 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(0.9587896, -0.11296163, -0.26069495, 0.101162225, 0.9931611, -0.058289636, 0.2654964, 0.029515062, 0.96366, 69.299164, 14.124823, -91.876274)
-physics_material_override = SubResource("PhysicsMaterial_1wyte")
+physics_material_override = SubResource("PhysicsMaterial_q5741")
 width = 5.0
 turn_radius = 9.6
 start_elevation = 4.0
@@ -2315,7 +2233,7 @@ friction = 0.1
 
 [node name="90DegreePlatform5" parent="." unique_id=1218297981 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(-0.960196, 0.11280215, 0.2555368, 0.1011622, 0.9931609, -0.058289632, -0.26036415, -0.030118851, -0.9650403, 46.993134, 10.542746, -100.12729)
-physics_material_override = SubResource("PhysicsMaterial_5cwye")
+physics_material_override = SubResource("PhysicsMaterial_yajgy")
 width = 5.0
 turn_radius = 9.6
 start_elevation = 5.0
@@ -2324,7 +2242,7 @@ friction = 0.1
 
 [node name="90DegreePlatform6" parent="." unique_id=1185864635 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(-0.960196, 0.11280215, 0.2555368, 0.1011622, 0.9931609, -0.058289632, -0.26036415, -0.030118851, -0.9650403, 51.91342, 9.393879, -118.68753)
-physics_material_override = SubResource("PhysicsMaterial_q5741")
+physics_material_override = SubResource("PhysicsMaterial_n1lyl")
 width = 5.0
 turn_radius = 9.6
 corner_distance = 4.2
@@ -2335,7 +2253,7 @@ friction = 0.1
 
 [node name="90DegreePlatform11" parent="." unique_id=143119641 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(-0.9981041, -0.059934504, -0.014003527, -0.058217775, 0.9931609, -0.10120354, 0.019973338, -0.100196406, -0.99476725, 74.29279, 7.839242, -102.72681)
-physics_material_override = SubResource("PhysicsMaterial_yajgy")
+physics_material_override = SubResource("PhysicsMaterial_cuwrx")
 width = 5.0
 turn_radius = 9.6
 start_elevation = 13.0
@@ -2344,7 +2262,7 @@ friction = 0.1
 
 [node name="90DegreePlatform12" parent="." unique_id=1154942855 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(0.013294369, -0.059934516, -0.9981136, 0.101162255, 0.9931614, -0.05828967, 0.99478126, -0.10019645, 0.019266397, 83.62719, 9.413981, -112.662056)
-physics_material_override = SubResource("PhysicsMaterial_n1lyl")
+physics_material_override = SubResource("PhysicsMaterial_iojgf")
 width = 5.0
 turn_radius = 9.6
 corner_distance = 4.2
@@ -2354,7 +2272,7 @@ friction = 0.1
 
 [node name="90DegreePlatform13" parent="." unique_id=772880263 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(0.008852959, -0.05948659, -0.99818975, 0.101162255, 0.99316126, -0.058289666, 0.99483055, -0.10046303, 0.014809996, 119.07664, 15.765509, -88.07464)
-physics_material_override = SubResource("PhysicsMaterial_cuwrx")
+physics_material_override = SubResource("PhysicsMaterial_yscu8")
 width = 5.0
 turn_radius = 9.6
 reverse_turn = true
@@ -2364,7 +2282,7 @@ friction = 0.1
 
 [node name="90DegreePlatform14" parent="." unique_id=1963627271 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(0.008852959, -0.05948659, -0.99818975, 0.101162255, 0.99316126, -0.058289666, 0.99483055, -0.10046303, 0.014809996, 138.15176, 16.868753, -88.26936)
-physics_material_override = SubResource("PhysicsMaterial_iojgf")
+physics_material_override = SubResource("PhysicsMaterial_wrrg6")
 width = 5.0
 turn_radius = 9.6
 corner_distance = 4.2
@@ -2374,7 +2292,7 @@ friction = 0.1
 
 [node name="90DegreePlatform2" parent="." unique_id=16001603 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(0.9244896, 0.17530222, -0.33850908, -0.05456634, 0.9397012, 0.337615, 0.37728232, -0.29365042, 0.8783094, 86.464066, 22.175531, -171.5364)
-physics_material_override = SubResource("PhysicsMaterial_yscu8")
+physics_material_override = SubResource("PhysicsMaterial_4xo4a")
 width = 7.0
 turn_radius = 16.0
 start_bank_degrees = 40.0
@@ -2382,7 +2300,7 @@ friction = 0.1
 
 [node name="90DegreePlatform3" parent="." unique_id=1243200253 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(0.26954073, 0.18874967, 0.9443099, -0.33090448, 0.939046, -0.09324524, -0.90435094, -0.28734308, 0.31556922, 67.26669, 28.975096, -161.98553)
-physics_material_override = SubResource("PhysicsMaterial_wrrg6")
+physics_material_override = SubResource("PhysicsMaterial_g4wwi")
 width = 7.0
 turn_radius = 16.0
 end_bank_degrees = 40.0
@@ -2390,7 +2308,7 @@ friction = 0.1
 
 [node name="90DegreePlatform19" parent="." unique_id=1498111029 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(-0.98934555, -0.12472744, 0.075090855, -0.09327124, 0.93904626, 0.33089712, -0.11178575, 0.32036766, -0.94067454, -7.864592, 49.96684, -38.05707)
-physics_material_override = SubResource("PhysicsMaterial_4xo4a")
+physics_material_override = SubResource("PhysicsMaterial_ys0gd")
 width = 5.0
 turn_radius = 30.0
 spiral_radius = 11.6
@@ -2400,7 +2318,7 @@ friction = 0.1
 
 [node name="90DegreePlatform20" parent="." unique_id=760586045 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(0.14830756, -0.04583308, -0.98787856, -0.3309045, 0.939046, -0.09324524, 0.93193763, 0.34072256, 0.1241011, 37.707077, 66.03429, -69.738235)
-physics_material_override = SubResource("PhysicsMaterial_g4wwi")
+physics_material_override = SubResource("PhysicsMaterial_c6q5u")
 width = 7.0
 turn_radius = 30.0
 spiral_radius = 11.6
@@ -2409,7 +2327,7 @@ friction = 0.1
 
 [node name="90DegreePlatform25" parent="." unique_id=621561461 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(0.99567306, 0.035886943, -0.08572008, -0.0052396366, 0.9426372, 0.33377776, 0.09278131, -0.33188438, 0.9387463, 16.45599, 23.769058, -184.67435)
-physics_material_override = SubResource("PhysicsMaterial_ys0gd")
+physics_material_override = SubResource("PhysicsMaterial_tw7kd")
 width = 7.0
 turn_radius = 16.0
 start_bank_degrees = 40.0
@@ -2417,7 +2335,7 @@ friction = 0.1
 
 [node name="90DegreePlatform26" parent="." unique_id=1351096931 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(0.011920347, 0.050600402, 0.99864775, -0.33072, 0.9427109, -0.04381852, -0.94365376, -0.3297506, 0.027972128, 0.5383558, 29.787334, -169.96375)
-physics_material_override = SubResource("PhysicsMaterial_c6q5u")
+physics_material_override = SubResource("PhysicsMaterial_ewur6")
 width = 7.0
 turn_radius = 16.0
 end_bank_degrees = 40.0
@@ -2425,7 +2343,7 @@ friction = 0.1
 
 [node name="90DegreePlatform27" parent="." unique_id=1086443725 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(0.9987447, -0.006003909, 0.049734257, -0.010909173, 0.94289917, 0.33289927, -0.04889304, -0.33302402, 0.94164985, -51.22456, 24.800701, -173.57396)
-physics_material_override = SubResource("PhysicsMaterial_tw7kd")
+physics_material_override = SubResource("PhysicsMaterial_bfxhn")
 width = 7.0
 turn_radius = 16.0
 start_bank_degrees = 40.0
@@ -2433,7 +2351,7 @@ friction = 0.1
 
 [node name="90DegreePlatform28" parent="." unique_id=363662735 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(-0.1234681, 0.008863605, 0.992309, -0.32942426, 0.9428881, -0.049410805, -0.9360745, -0.33299133, -0.11349658, -64.8685, 30.886238, -156.75725)
-physics_material_override = SubResource("PhysicsMaterial_ewur6")
+physics_material_override = SubResource("PhysicsMaterial_r8620")
 width = 7.0
 turn_radius = 16.0
 end_bank_degrees = 40.0
@@ -2441,7 +2359,7 @@ friction = 0.1
 
 [node name="90DegreePlatform9" parent="." unique_id=1807153659 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(-0.9989853, 0.0318494, 0.031849407, 0, 0.7071067, -0.70710677, -0.045041874, -0.7063891, -0.7063892, -13.344941, 33.558994, -187.8179)
-physics_material_override = SubResource("PhysicsMaterial_bfxhn")
+physics_material_override = SubResource("PhysicsMaterial_my6ok")
 length = 30.0
 width = 5.0
 turn_radius = 11.4
@@ -2449,7 +2367,7 @@ friction = 0.1
 
 [node name="90DegreePlatform10" parent="." unique_id=1700226174 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(0.042173848, 0.01703792, -0.99896497, 0.7064866, 0.70648646, 0.04187565, 0.7064688, -0.7075213, 0.01775819, -2.8750143, 25.05467, -196.13724)
-physics_material_override = SubResource("PhysicsMaterial_r8620")
+physics_material_override = SubResource("PhysicsMaterial_5j3sq")
 length = 30.0
 width = 5.0
 turn_radius = 11.4
@@ -2457,14 +2375,14 @@ friction = 0.1
 
 [node name="90DegreePlatform7" parent="." unique_id=1177287632 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(-0.1331339, 0, -0.991098, 0, 0.9999999, 0, 0.99109817, 0, -0.13313389, 60.3071, 28.965986, -143.1712)
-physics_material_override = SubResource("PhysicsMaterial_my6ok")
+physics_material_override = SubResource("PhysicsMaterial_mrhpb")
 width = 5.0
 turn_radius = 15.4
 friction = 0.2
 
 [node name="90DegreePlatform8" parent="." unique_id=309612709 node_paths=PackedStringArray("previous_platform") instance=ExtResource("38_ktxvk")]
 transform = Transform3D(-0.9911085, 0, 0.13305606, 0, 1, 0, -0.13305606, 0, -0.9911085, 42.993927, 28.965986, -129.95856)
-physics_material_override = SubResource("PhysicsMaterial_5j3sq")
+physics_material_override = SubResource("PhysicsMaterial_lvmgj")
 width = 5.0
 turn_radius = 15.4
 friction = 0.2
@@ -2472,63 +2390,63 @@ previous_platform = NodePath("../90DegreePlatform7")
 
 [node name="90DegreePlatform17" parent="." unique_id=900310575 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(0.38881868, 0, -0.9213143, 0, 0.9999999, 0, 0.9213144, 0, 0.3888186, -0.7710085, 29.776426, -157.18713)
-physics_material_override = SubResource("PhysicsMaterial_mrhpb")
+physics_material_override = SubResource("PhysicsMaterial_3yqn6")
 width = 5.0
 turn_radius = 15.4
 friction = 0.2
 
 [node name="90DegreePlatform18" parent="." unique_id=937377321 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(-0.9212837, 0, -0.38889098, 0, 1, 0, 0.38889098, 0, -0.9212837, -8.971442, 29.776426, -137.01108)
-physics_material_override = SubResource("PhysicsMaterial_lvmgj")
+physics_material_override = SubResource("PhysicsMaterial_dam5d")
 width = 5.0
 turn_radius = 15.4
 friction = 0.2
 
 [node name="90DegreePlatform23" parent="." unique_id=1564115639 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(0.5084359, 0, -0.86109996, 0, 1, 0, 0.8611001, 0, 0.5084358, 110.5937, 38.19825, 35.29372)
-physics_material_override = SubResource("PhysicsMaterial_3yqn6")
+physics_material_override = SubResource("PhysicsMaterial_1l8qm")
 width = 5.0
 turn_radius = 15.4
 friction = 0.2
 
 [node name="90DegreePlatform24" parent="." unique_id=37439780 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(-0.8610599, 0, -0.50850344, 0, 1, 0, 0.50850344, 0, -0.8610599, 105.162674, 38.19825, 56.38458)
-physics_material_override = SubResource("PhysicsMaterial_dam5d")
+physics_material_override = SubResource("PhysicsMaterial_em2vt")
 width = 5.0
 turn_radius = 15.4
 friction = 0.2
 
 [node name="90DegreePlatform34" parent="." unique_id=2051911789 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(0.9942682, 0, -0.106916964, 0, 1, 0, 0.106916934, 0, 0.994268, 88.84501, 23.895231, -9.087555)
-physics_material_override = SubResource("PhysicsMaterial_1l8qm")
+physics_material_override = SubResource("PhysicsMaterial_8lqmx")
 width = 10.4
 turn_radius = 35.2
 friction = 0.2
 
 [node name="90DegreePlatform35" parent="." unique_id=450189794 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(-0.10683882, 0, -0.9942763, 0, 1, 0, 0.9942763, 0, -0.10683882, 120.04483, 23.85783, 29.699005)
-physics_material_override = SubResource("PhysicsMaterial_em2vt")
+physics_material_override = SubResource("PhysicsMaterial_av0gm")
 width = 10.4
 turn_radius = 43.2
 friction = 0.2
 
 [node name="90DegreePlatform21" parent="." unique_id=1690794253 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(-0.9982835, 0, 0.05857008, 0, 1, 0, -0.05857013, 0, -0.99828345, -73.951385, 31.081738, -119.702385)
-physics_material_override = SubResource("PhysicsMaterial_8lqmx")
+physics_material_override = SubResource("PhysicsMaterial_c3px2")
 width = 3.0
 turn_radius = 15.4
 friction = 0.2
 
 [node name="90DegreePlatform22" parent="." unique_id=1360338920 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(0.058491725, 0, 0.9982879, 0, 1, 0, -0.9982879, 0, 0.058491725, -88.42298, 31.081738, -135.97794)
-physics_material_override = SubResource("PhysicsMaterial_av0gm")
+physics_material_override = SubResource("PhysicsMaterial_gpd2x")
 width = 3.0
 turn_radius = 15.4
 friction = 0.2
 
 [node name="SAlternatingPlatform" parent="." unique_id=1415470198 instance=ExtResource("33_cnqkx")]
 transform = Transform3D(-0.06765788, 0, -0.99770856, 0, 1, 0, 0.99770856, 0, -0.06765788, -22.269897, 25.54377, -227.01338)
-physics_material_override = SubResource("PhysicsMaterial_c3px2")
+physics_material_override = SubResource("PhysicsMaterial_kyajf")
 length = 30.7
 width = 5.5
 curve_strength = 2.5
@@ -2539,7 +2457,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.458565, 32.56524, -147.71
 
 [node name="SAlternatingPlatform2" parent="." unique_id=259574564 instance=ExtResource("33_cnqkx")]
 transform = Transform3D(0.71227545, 0, -0.70190006, 0, 1, 0, 0.70190006, 0, 0.71227545, 29.891947, 27.188425, -57.660103)
-physics_material_override = SubResource("PhysicsMaterial_gpd2x")
+physics_material_override = SubResource("PhysicsMaterial_q7nfl")
 length = 50.7
 width = 5.0
 curve_strength = 10.0
@@ -2547,7 +2465,7 @@ friction = 0.2
 
 [node name="SAlternatingPlatform3" parent="." unique_id=1730370074 instance=ExtResource("33_cnqkx")]
 transform = Transform3D(0.99615836, 0, -0.08756995, 0, 1, 0, 0.08756995, 0, 0.99615836, 27.473076, 61.357365, -153.08849)
-physics_material_override = SubResource("PhysicsMaterial_kyajf")
+physics_material_override = SubResource("PhysicsMaterial_tjd0u")
 length = 50.7
 width = 4.0
 curve_strength = 10.0
@@ -2591,7 +2509,7 @@ move_speed = 5.0
 
 [node name="HelixPlatform4" parent="." unique_id=1003486030 instance=ExtResource("19_p5hfi")]
 transform = Transform3D(-0.65299827, 0, -0.75735945, 0, 1, 0, 0.75735945, 0, -0.65299827, 98.191795, 18.136585, -130.01721)
-physics_material_override = SubResource("PhysicsMaterial_q7nfl")
+physics_material_override = SubResource("PhysicsMaterial_2sbgn")
 width = 5.0
 reverse_turn = true
 spiral_radius = 10.0
@@ -2629,7 +2547,7 @@ size = Vector3(221.73456, 1, 113.57176)
 
 [node name="90DegreePlatform" parent="." unique_id=2143505709 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(0.86700433, -0.036338244, 0.49697396, 0.041875653, 0.9991228, 0, -0.49653804, 0.020811107, 0.8677655, -22.03416, 7.779134, -126.30951)
-physics_material_override = SubResource("PhysicsMaterial_tjd0u")
+physics_material_override = SubResource("PhysicsMaterial_36uv4")
 length = 27.0
 width = 15.0
 turn_radius = 38.8
@@ -2638,7 +2556,7 @@ friction = 0.2
 
 [node name="90DegreePlatform29" parent="." unique_id=2008346842 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(0.0045553595, -0.00019092392, 0.99998957, 0.04187564, 0.9991226, 1.7310893e-09, -0.9991123, 0.041875202, 0.004559368, -73.87494, 12.352237, -154.28003)
-physics_material_override = SubResource("PhysicsMaterial_2sbgn")
+physics_material_override = SubResource("PhysicsMaterial_3us2j")
 length = 27.0
 width = 10.0
 turn_radius = 30.0
@@ -2646,7 +2564,7 @@ friction = 0.2
 
 [node name="90DegreePlatform32" parent="." unique_id=817957467 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(-0.5946139, 0.0249217, 0.803625, 0.041875634, 0.99912256, 1.7329517e-09, -0.8029199, 0.033652302, -0.5951359, -88.424286, 11.1856985, -107.1254)
-physics_material_override = SubResource("PhysicsMaterial_36uv4")
+physics_material_override = SubResource("PhysicsMaterial_m65fu")
 length = 27.0
 width = 10.0
 turn_radius = 30.0
@@ -2654,7 +2572,7 @@ friction = 0.2
 
 [node name="90DegreePlatform33" parent="." unique_id=1677935179 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(-0.97733176, 0.040962324, 0.20771217, 0.041875634, 0.9991226, 1.819268e-09, -0.20752972, 0.008698071, -0.97818995, -66.77608, 10.070245, -75.54647)
-physics_material_override = SubResource("PhysicsMaterial_3us2j")
+physics_material_override = SubResource("PhysicsMaterial_7qjqu")
 length = 27.0
 width = 10.0
 turn_radius = 30.0
@@ -2662,7 +2580,7 @@ friction = 0.2
 
 [node name="90DegreePlatform30" parent="." unique_id=287204042 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(0.99999, -0.00019092823, -0.00447683, 3.290637e-06, 0.99912286, -0.04187565, 0.0044808984, 0.041875213, 0.99911284, 93.15999, 13.608506, -183.49245)
-physics_material_override = SubResource("PhysicsMaterial_m65fu")
+physics_material_override = SubResource("PhysicsMaterial_1bfg3")
 length = 27.0
 width = 10.0
 turn_radius = 30.0
@@ -2670,7 +2588,7 @@ friction = 0.2
 
 [node name="90DegreePlatform31" parent="." unique_id=1485051962 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(-0.004398282, -0.00019113129, -0.99999034, -0.041920967, 0.99912095, -6.5830873e-06, 0.9991113, 0.041920528, -0.0044024284, 123.02538, 12.352335, -153.38464)
-physics_material_override = SubResource("PhysicsMaterial_7qjqu")
+physics_material_override = SubResource("PhysicsMaterial_gcrgn")
 length = 27.0
 width = 10.0
 turn_radius = 16.0
@@ -2679,7 +2597,7 @@ friction = 0.2
 
 [node name="StraightPlatform" parent="." unique_id=842207669 node_paths=PackedStringArray("previous_platform") instance=ExtResource("37_cnqkx")]
 transform = Transform3D(0.9999896, -0.00019092823, -0.004555369, 1.7310894e-09, 0.99912286, -0.04187565, 0.0045593684, 0.041875213, 0.9991125, -43.73859, 13.608506, -184.11662)
-physics_material_override = SubResource("PhysicsMaterial_1bfg3")
+physics_material_override = SubResource("PhysicsMaterial_c7m5n")
 length = 100.0
 width = 10.0
 friction = 0.2
@@ -2687,7 +2605,7 @@ previous_platform = NodePath("../90DegreePlatform29")
 
 [node name="StraightPlatform2" parent="." unique_id=1281495531 node_paths=PackedStringArray("previous_platform") instance=ExtResource("37_cnqkx")]
 transform = Transform3D(0.9999896, -0.00019092823, -0.004555369, 1.7310894e-09, 0.99912286, -0.04187565, 0.0045593684, 0.041875213, 0.9991125, 56.260372, 13.608506, -183.66069)
-physics_material_override = SubResource("PhysicsMaterial_gcrgn")
+physics_material_override = SubResource("PhysicsMaterial_5nq1s")
 length = 36.9
 width = 10.0
 friction = 0.2
@@ -2711,7 +2629,7 @@ ramp_width = 10.0
 
 [node name="90DegreePlatform15" parent="." unique_id=2069241315 instance=ExtResource("38_ktxvk")]
 transform = Transform3D(-0.99644154, 0, 0.084285825, 0, 1, 0, -0.084285825, 0, -0.99644154, -55.639957, 43.981453, 83.42398)
-physics_material_override = SubResource("PhysicsMaterial_c7m5n")
+physics_material_override = SubResource("PhysicsMaterial_jsqfd")
 length = 11.5
 width = 3.4
 turn_radius = 29.9
@@ -2843,9 +2761,17 @@ noise_frequency = 0.005
 snow_line_variation = 5.0
 
 [node name="ProceduralRiver" parent="." unique_id=235806979 instance=ExtResource("52_vky5f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 173.89961, -2.2001934, -1.1909485)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 173.89961, -1.9618244, -1.1909485)
 curve = SubResource("Curve3D_w2x64")
-river_width = 32.9
+river_width = 50.0
+
+[node name="Node" type="Node" parent="." unique_id=1400877290]
+script = ExtResource("53_v3tq0")
+texture = ExtResource("54_r0jag")
+output_path = "res://materials/environment/dirt/dirt.png"
+
+[node name="mesh_tree_pine_03" parent="." unique_id=1414497983 instance=ExtResource("15")]
+transform = Transform3D(55, 0, 0, 0, 35, 0, 0, 0, 55, -2.135302, 0.43086433, -93.80891)
 
 [connection signal="toggled" from="HUD/CollisionButton" to="HUD" method="_on_collision_button_toggled"]
 [connection signal="pressed" from="HUD/VictoryScreen/CenterContainer/VBoxContainer/ReturnToLobbyButton" to="HUD" method="_on_return_to_lobby_button_pressed"]

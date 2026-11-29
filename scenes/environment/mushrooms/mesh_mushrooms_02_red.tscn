@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c3hjjumtpfojq"]
+
+[ext_resource type="PackedScene" uid="uid://d021s5janm2kd" path="res://assets/fbx/mushrooms/mesh_mushrooms_02_red.fbx" id="1_s4tat"]
+[ext_resource type="Material" uid="uid://djvwplvbqgbtv" path="res://assets/fbx/mushrooms/m_lowworld_naturekit.tres" id="2_36hjm"]
+
+[node name="mesh_mushrooms_02_red" unique_id=1088573618 instance=ExtResource("1_s4tat")]
+
+[node name="mesh_mushrooms_02_red_LOD0" parent="." index="0" unique_id=1011353840]
+surface_material_override/0 = ExtResource("2_36hjm")
+
+[node name="mesh_mushrooms_02_red_LOD1" parent="." index="1" unique_id=1561738111]
+visible = false
+
+[node name="mesh_mushrooms_02_red_LOD2" parent="." index="2" unique_id=1631824980]
+visible = false

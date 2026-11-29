@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://2sumd5i7tl6p"]
+
+[ext_resource type="PackedScene" uid="uid://dk05vgqo7rulf" path="res://assets/fbx/flowers/mesh_shrub_01.fbx" id="1_b0h4u"]
+[ext_resource type="Material" uid="uid://b5vbrr54qkd65" path="res://materials/environment/grass/grass_high_1_v2.tres" id="2_pddgm"]
+
+[node name="mesh_shrub_01" unique_id=1862560572 instance=ExtResource("1_b0h4u")]
+
+[node name="mesh_shrub_01" parent="." index="0" unique_id=1477287600]
+surface_material_override/0 = ExtResource("2_pddgm")

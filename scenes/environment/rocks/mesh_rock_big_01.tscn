@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://r25ngfnvvwc7"]
+
+[ext_resource type="PackedScene" uid="uid://xafxaqj65r8p" path="res://assets/fbx/rocks/mesh_rock_big_01.fbx" id="1_5id3c"]
+[ext_resource type="Material" uid="uid://dbx0hvmndia17" path="res://assets/fbx/rocks/m_lowworld_naturekit.tres" id="2_5fqfc"]
+
+[node name="mesh_rock_big_01" unique_id=1629675072 instance=ExtResource("1_5id3c")]
+
+[node name="mesh_rock_big_01_LOD0" parent="." index="0" unique_id=340622871]
+surface_material_override/0 = ExtResource("2_5fqfc")
+
+[node name="mesh_rock_big_01_LOD1" parent="." index="1" unique_id=1217795787]
+visible = false
+
+[node name="mesh_rock_big_01_LOD2" parent="." index="2" unique_id=1473768930]
+visible = false
+
+[node name="mesh_rock_big_01_LOD3" parent="." index="3" unique_id=1659833103]
+visible = false

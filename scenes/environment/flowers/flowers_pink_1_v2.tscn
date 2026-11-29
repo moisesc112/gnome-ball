@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d03wqh1yl3w73"]
+
+[ext_resource type="PackedScene" uid="uid://lu1w751qmhim" path="res://assets/terrain/flowers/flowers_1_v2.glb" id="1_doj61"]
+[ext_resource type="Material" uid="uid://vo6jug8t4ir3" path="res://materials/environment/flowers/flowers_pink_v2.tres" id="2_doj61"]
+
+[node name="flowers_1_v2" unique_id=24396421 instance=ExtResource("1_doj61")]
+
+[node name="mesh_flowers_01" parent="." index="0" unique_id=1366400644]
+surface_material_override/0 = ExtResource("2_doj61")
