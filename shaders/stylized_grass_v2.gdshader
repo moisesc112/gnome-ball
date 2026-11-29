@@ -21,6 +21,9 @@ uniform vec4 shadow_color : source_color = vec4(0.141, 0.298, 0.196, 1.0);
 uniform vec4 midtone_color : source_color = vec4(0.255, 0.435, 0.259, 1.0);
 uniform vec4 highlight_color : source_color = vec4(0.514, 0.671, 0.314, 1.0);
 
+uniform bool use_color_palette = true;
+uniform vec4 foliage_color : source_color = vec4(1.0);
+
 uniform float color_variation_strength : hint_range(0.0, 1.0) = 0.15;
 uniform float color_variation_scale = 0.08;
 uniform float root_darkening : hint_range(0.0, 1.0) = 0.15;
@@ -32,6 +35,10 @@ uniform float root_darkening : hint_range(0.0, 1.0) = 0.15;
 group_uniforms Lighting;
 
 uniform float normal_up_strength : hint_range(0.0, 1.0) = 1.0;
+
+uniform bool use_normal_map = false;
+uniform sampler2D foliage_normal : hint_normal, filter_linear_mipmap;
+uniform float normal_strength : hint_range(0.0, 1.0) = 0.4;
 
 // ========================
 // WIND
@@ -225,10 +232,19 @@ void fragment() {
         height_factor
     );
 
-    ALBEDO = grass_color;
+    if (use_color_palette) {
+    	ALBEDO = grass_color;
+	} else {
+	    ALBEDO = tex.rgb * foliage_color.rgb;
+	}
 
     // Maintain consistent normals on both sides.
     NORMAL = normalize(grass_normal_view);
+
+	if (use_normal_map) {
+	    NORMAL_MAP = texture(foliage_normal, UV).rgb;
+	    NORMAL_MAP_DEPTH = normal_strength;
+	}
 
     ALPHA = tex.a;
     ALPHA_SCISSOR_THRESHOLD = alpha_cutoff;

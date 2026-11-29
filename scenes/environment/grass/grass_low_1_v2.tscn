@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bnwgufovoscoq"]
+
+[ext_resource type="PackedScene" uid="uid://xstxyn4ff1l3" path="res://assets/terrain/grass/grass_low_1_v2.glb" id="1_uhfrh"]
+[ext_resource type="Material" uid="uid://b5vbrr54qkd65" path="res://materials/environment/grass/grass_high_1_v2.tres" id="2_djkq7"]
+
+[node name="grass_low_1_v2" unique_id=700100534 instance=ExtResource("1_uhfrh")]
+
+[node name="mesh_grass_low_01" parent="." index="0" unique_id=31554955]
+surface_material_override/0 = ExtResource("2_djkq7")
