@@ -388,11 +388,10 @@ point_count = 13
 script = ExtResource("1")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1920299976]
-transform = Transform3D(0.9539651, -0.12362555, 0.27325332, -0.010633663, 0.8965796, 0.44275516, -0.29972914, -0.42527863, 0.85399103, 0, 0, 0)
+transform = Transform3D(0.95396507, -0.12362558, 0.2732533, -0.010633663, 0.8965796, 0.4427552, -0.29972914, -0.4252787, 0.8539911, 0, 0, 0)
 light_color = Color(1, 0.83137256, 0.6039216, 1)
 shadow_enabled = true
-shadow_opacity = 0.5
-shadow_blur = 2.0
+shadow_opacity = 0.8
 
 [node name="CameraRig" parent="." unique_id=187381219 instance=ExtResource("2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.991803, 11.886198, 61.033264)
