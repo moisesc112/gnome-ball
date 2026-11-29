@@ -1,0 +1,35 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b4532ovxf18l3"]
+
+[ext_resource type="Shader" uid="uid://bacr3w1u4kc0c" path="res://shaders/water.gdshader" id="1_wwh7b"]
+[ext_resource type="Texture2D" uid="uid://c4oh7tywa5kl4" path="res://materials/environment/water/water_noise_texture.tres" id="2_wwh7b"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wwh7b")
+shader_parameter/shallow_color = Color(0.475, 0.788, 0.765, 1)
+shader_parameter/deep_color = Color(0.157, 0.427, 0.569, 1)
+shader_parameter/foam_color = Color(0.88, 0.96, 0.93, 1)
+shader_parameter/ripple_color = Color(0.65, 0.88, 0.85, 1)
+shader_parameter/depth_distance = 3.0
+shader_parameter/shallow_opacity = 0.65
+shader_parameter/deep_opacity = 0.95
+shader_parameter/reverse_flow = true
+shader_parameter/noise_texture = ExtResource("2_wwh7b")
+shader_parameter/flow_speed = 0.2
+shader_parameter/noise_scale = 0.5
+shader_parameter/ripple_scale = 0.5
+shader_parameter/ripple_strength = 0.25
+shader_parameter/ripple_threshold = 0.65
+shader_parameter/ripple_softness = 0.2
+shader_parameter/enable_foam = true
+shader_parameter/foam_width = 0.2
+shader_parameter/foam_noise_scale = 1.5
+shader_parameter/foam_noise_strength = 0.5
+shader_parameter/foam_speed = 0.2
+shader_parameter/foam_softness = 0.08
+shader_parameter/wave_height = 0.1
+shader_parameter/wave_frequency = 2.0
+shader_parameter/wave_speed = 1.2
+shader_parameter/water_roughness = 0.35
+shader_parameter/water_specular = 0.3
+shader_parameter/fresnel_strength = 0.15

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ccs55hgh0kfil"]
+
+[ext_resource type="Script" uid="uid://cycppry2q3mrr" path="res://scripts/procedural_river.gd" id="1_w2x64"]
+[ext_resource type="Material" uid="uid://b4532ovxf18l3" path="res://materials/environment/water/river_water.tres" id="2_jgivy"]
+
+[sub_resource type="Curve3D" id="Curve3D_worvh"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_w2x64"]
+
+[node name="ProceduralRiver" type="Path3D" unique_id=235806979]
+curve = SubResource("Curve3D_worvh")
+script = ExtResource("1_w2x64")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=200245258]
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_w2x64")
+surface_material_override/0 = ExtResource("2_jgivy")

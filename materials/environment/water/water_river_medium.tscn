@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://22y67naoyc2w"]
+
+[ext_resource type="PackedScene" uid="uid://buendc82f0s3u" path="res://assets/fbx/water/mesh_water_river_medium.fbx" id="1_4rlel"]
+[ext_resource type="Material" uid="uid://b4532ovxf18l3" path="res://materials/environment/water/river_water.tres" id="2_eicgv"]
+
+[node name="mesh_water_river_medium" unique_id=1676498966 instance=ExtResource("1_4rlel")]
+
+[node name="mesh_water_river_medium_LOD0" parent="." index="0" unique_id=754193580]
+surface_material_override/0 = ExtResource("2_eicgv")
+
+[node name="mesh_water_river_medium_LOD1" parent="." index="1" unique_id=850636799]
+visible = false
+
+[node name="mesh_water_river_medium_LOD2" parent="." index="2" unique_id=399152448]
+visible = false
+
+[node name="mesh_water_river_medium_LOD3" parent="." index="3" unique_id=410299996]
+visible = false

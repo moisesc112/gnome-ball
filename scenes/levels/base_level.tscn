@@ -50,6 +50,7 @@
 [ext_resource type="PackedScene" uid="uid://cim2ue11gkm4k" path="res://assets/ramps/steep_ramp.tscn" id="48_4vjsr"]
 [ext_resource type="Script" uid="uid://btmh7xdm0xe17" path="res://scripts/forest_generator.gd" id="49_r6xmv"]
 [ext_resource type="Terrain3DAssets" uid="uid://ckj6wqtdya6lt" path="res://materials/environment/terrain_3d_assets.tres" id="49_rwtcy"]
+[ext_resource type="PackedScene" uid="uid://ccs55hgh0kfil" path="res://scenes/environment/water/procedural_river.tscn" id="52_vky5f"]
 [ext_resource type="Script" uid="uid://did8w7he5u0c4" path="res://scripts/mountain_painter.gd" id="55_i7e3u"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_t1wbj"]
@@ -376,6 +377,13 @@ albedo_color = Color(1, 1, 1, 0.7294118)
 [sub_resource type="PlaneMesh" id="PlaneMesh_4bcl2"]
 material = SubResource("StandardMaterial3D_sthun")
 size = Vector2(5000, 5000)
+
+[sub_resource type="Curve3D" id="Curve3D_w2x64"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -371.72913, 1.5258789e-05, 242.2568, 0, 0, 0, 0, 0, 0, -325.31555, 0, 234.70844, 0, 0, 0, 0, 0, 0, -292.2496, 0, 227.48372, 0, 0, 0, 0, 0, 0, -268.21777, -7.6293945e-06, 219.5892, 0, 0, 0, 0, 0, 0, -229.87665, -1.5258789e-05, 199.78964, 0, 0, 0, 0, 0, 0, -200.06337, 3.0517578e-05, 165.14502, 0, 0, 0, 0, 0, 0, -167.38785, 7.6293945e-06, 116.858475, 0, 0, 0, 0, 0, 0, -78.54227, 0, 109.74118, 0, 0, 0, 0, 0, 0, -31.120743, 0, 74.566574, 0, 0, 0, 0, 0, 0, 3.3890228, 0, 0.71965027, 0, 0, 0, 0, 0, 0, 9.721741, 0, -91.133804, 0, 0, 0, 0, 0, 0, -13.232544, 0, -191.73341, 0, 0, 0, 0, 0, 0, 32.787064, 0, -266.41428),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 13
 
 [node name="BaseLevel" type="Node3D" unique_id=302026370]
 script = ExtResource("1")
@@ -2833,6 +2841,11 @@ curvature_radius = 8.0
 ridge_strength = 0.0
 noise_frequency = 0.005
 snow_line_variation = 5.0
+
+[node name="ProceduralRiver" parent="." unique_id=235806979 instance=ExtResource("52_vky5f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 173.89961, -2.2001934, -1.1909485)
+curve = SubResource("Curve3D_w2x64")
+river_width = 32.9
 
 [connection signal="toggled" from="HUD/CollisionButton" to="HUD" method="_on_collision_button_toggled"]
 [connection signal="pressed" from="HUD/VictoryScreen/CenterContainer/VBoxContainer/ReturnToLobbyButton" to="HUD" method="_on_return_to_lobby_button_pressed"]
